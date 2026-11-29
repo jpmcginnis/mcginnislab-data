@@ -153,8 +153,8 @@
           <th title="PLAIN strength: mean over evaluable donors (≥50 cells of target CT) of (fragments / cells × 500 / peak_width_bp). Width-normalized to a 500 bp reference.">strength (frags/cell, wn)</th>
           <th title="Rank-normalized strength_frags_per_cell_wn within the atlas distal pool. 0-1, higher = stronger relative to other distal peaks.">strength pct</th>
           <th title="DEFAULT RANKING. primary_score = (spec_pct + strength_pct) / 2. Equal-weighted sum of the specificity and strength percentile components. 0-1, higher is better.">primary score</th>
-          <th title="Count of cohorts (of 29) that contributed at least one evaluable donor×class row to this peak.">n cohorts</th>
           <th title="Patient detection: fraction of evaluable donors (≥50 cells of target CT) where this peak was detected (loose: any fragment). Format: 66% (38/58).">patient detection</th>
+          <th title="Count of cohorts (of 29) that contributed at least one evaluable donor×class row to this peak.">n cohorts</th>
         </tr>
       </thead>
       <tbody></tbody>
@@ -163,7 +163,7 @@
 </div>
 
 <div class="footer">
-  Mockup rendered 2026-11-29 05:39 UTC · NB atlas v2.2 · McGinnis Lab · scoring_config v2026-11-21-distal-poolsum-detloose
+  Mockup rendered 2026-11-29 05:43 UTC · NB atlas v2.2 · McGinnis Lab · scoring_config v2026-11-21-distal-poolsum-detloose
 </div>
 
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -214,8 +214,8 @@ function render() {
     r.strength_wn.toFixed(4),                                               // 7  strength (frags/cell, wn)
     r.strength_pct.toFixed(3),                                              // 8  strength pct
     `<span class="primary-score-cell">${r.primary_score.toFixed(3)}</span>`, // 9  primary score (bolded/highlighted)
-    r.n_cohorts,                                                            // 10 n cohorts
-    fmtDetection(r),                                                        // 11 patient detection
+    fmtDetection(r),                                                        // 10 patient detection
+    r.n_cohorts,                                                            // 11 n cohorts (rightmost)
   ]);
   if (dt) dt.destroy();
   dt = $('#atlas-table').DataTable({
@@ -223,7 +223,7 @@ function render() {
     pageLength: 25,
     order: [[9, 'desc']],   // sort by primary score desc
     columnDefs: [
-      { targets: [1,3,5,6,7,8,9,10], className: 'num' },
+      { targets: [1,3,5,6,7,8,9,11], className: 'num' },
     ],
   });
 }
