@@ -60,16 +60,16 @@
 </head>
 <body>
 <h1>NB snATAC atlas v2.2 — cohort manifest</h1>
-<div class="subtitle">Snapshot 2026-11-27 · counts derived from donor_manifest_v2.2.tsv (post-rigor-sweep)</div>
+<div class="subtitle">Snapshot 2026-12-04 · counts derived from donor_manifest_v2.2.tsv (14-col schema, cohort × donor_id rows)</div>
 
 <div class="summary">
-  <b>Atlas-level unique patients</b> (deduplicated via <code>patient_uid</code> across all tracks):
-  <b>467 YES</b> · 489 NO · 2 PENDING · total 953<br>
-  <b>By track (post-taxonomy-update):</b>
-  main <b>425</b>/877 ·
-  spinal_cord_lumbar <b>14</b>/25 (Kandror healthy + Phatnani ALS controls) ·
+  <b>Atlas donor rows</b> (one row per cohort × donor_id in the current manifest; library-level for cohorts with paired libs):
+  <b>600 YES</b> · 556 NO · 2 PENDING · total 1158<br>
+  <b>By track:</b>
+  main <b>550</b>/1080 ·
+  spinal_cord_lumbar <b>29</b>/40 (Kandror healthy + Phatnani ALS controls) ·
   excluded_pituitary <b>21</b>/25 (held apart, non-brain) ·
-  organoid_crispri 0/16 (iPSC perturbation) ·
+  organoid_crispri 0/12 (iPSC perturbation) ·
   excluded_cohort 0/1 (GBM tumor)
 </div>
 
@@ -101,7 +101,7 @@
   <td>snATAC + snm3C</td>
   <td>Normal hippocampus (aging)</td>
   <td class="age-cell"><span class="age adult">adult</span></td>
-  <td class="n"><b>20</b> / 20</td>
+  <td class="n"><b>40</b> / 40</td>
   <td class="track">main</td>
   <td class="intref-cell"><span class="intref no">—</span></td>
   <td class="note">GEO has processed 10x h5 per donor + ATAC/RNA bigwigs</td>
@@ -213,7 +213,7 @@
   <td>snATAC</td>
   <td>MDD / suicide (vs control)</td>
   <td class="age-cell"><span class="age adult">adult</span></td>
-  <td class="n"><b>41</b> / 83</td>
+  <td class="n"><b>21</b> / 42</td>
   <td class="track">main</td>
   <td class="intref-cell"><span class="intref no">—</span></td>
   <td class="note">DISEASE-CONTAINING: 40 controls + 44 MDD suicide cases — filter to 40 controls only</td>
@@ -311,7 +311,7 @@
   <td>snATAC</td>
   <td>Healthy adult spinal cord</td>
   <td class="age-cell"><span class="age adult">adult</span></td>
-  <td class="n"><b>5</b> / 5</td>
+  <td class="n"><b>20</b> / 20</td>
   <td class="track">spinal_cord_lumbar</td>
   <td class="intref-cell"><span class="intref no">—</span></td>
   <td class="note">UW-Madison (Rizvi lab senior). 20 ATAC libraries from 5 donors (Donor 2-6). Adult healthy spinal cord.</td>
@@ -325,7 +325,7 @@
   <td>snMultiome</td>
   <td>Down syndrome (DS vs disomic)</td>
   <td class="age-cell"><span class="age fetal">fetal</span></td>
-  <td class="n"><b>17</b> / 36</td>
+  <td class="n"><b>20</b> / 45</td>
   <td class="track">main</td>
   <td class="intref-cell"><span class="intref yes">✓</span></td>
   <td class="note">DISEASE-CONTAINING: 23 disomic + 23 trisomy21 ATAC libraries; filter to disomic + in_final_analysis=TRUE.</td>
@@ -367,7 +367,7 @@
   <td>snMultiome</td>
   <td>AUD (vs control)</td>
   <td class="age-cell"><span class="age adult">adult</span></td>
-  <td class="n"><b>1</b> / 2</td>
+  <td class="n"><b>31</b> / 55</td>
   <td class="track">main</td>
   <td class="intref-cell"><span class="intref no">—</span></td>
   <td class="note">AUD cases excluded from main per policy</td>
@@ -437,7 +437,7 @@
   <td>snMultiome</td>
   <td>Alzheimer&#x27;s / ADRD (vs control)</td>
   <td class="age-cell"><span class="age adult">adult</span></td>
-  <td class="n"><b>7</b> / 23</td>
+  <td class="n"><b>7</b> / 17</td>
   <td class="track">main</td>
   <td class="intref-cell"><span class="intref no">—</span></td>
   <td class="note">DISEASE-CONTAINING: 7 human cerebellum controls (G10-G15 ad_control + G18 ad_control + strictly_normal G11-G13) kept; 9 AD/ADRD cases (G1-G9) + G16 borderline_adnc EXCLUDED. Companion CRISPRi iPSC organoid experiment (S9/S10/S17/S19/S21/S22) is a secondary analysis, held out separately as organoid_CRISPRi_*.</td>
