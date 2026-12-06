@@ -235,14 +235,14 @@
       </div>
     </li>
     <li>
-      <a href="/normal-brain-atlas/top-1000">Normal brain snATAC enhancer atlas — top-1000 per cell type (v3)</a>
-      <div class="lay">We combined all publicly available data on the locations of the DNA switches that are active in each cell type inside the normal human brain. This identifies sequences that may be helpful in selectively targeting certain cells for various kinds of brain problems. <a href="/normal-brain-atlas/v2.2/">Methods &amp; peak set →</a></div>
-      <div class="desc">Up to 830 donors × 25 cohorts in abundant cell types (OPC 830 / Oligo 745 / Inhibitory 704 / Astrocyte 704 / Microglia 661 / Excitatory 528 / Endothelial 362); rare types (Meninges, T_cell, Serotonergic, Dopaminergic) have single-digit to ~20 donors. 41 M barcodes (6 M post nnz≥1k QC) × 990 K union peaks. 16 major cell-type tabs with per-cohort replication and surgical/postmortem split, Design B narrow sub-peaks (median ~518 bp) rendered inline for AAV cloning, direct UCSC Genome Browser deep links.</div>
+      <a href="/normal-brain-atlas/top-1000">Normal brain snATAC enhancer atlas — top-1000 per cell type</a>
+      <div class="lay">We combined all publicly available data on the locations of the DNA switches that are active in each cell type inside the normal human brain. This identifies sequences that may be helpful in selectively targeting certain cells for various kinds of brain problems. <a href="/normal-brain-atlas/methods/">Methods &amp; peak set →</a></div>
+      <div class="desc">23 main-track cohorts (29 ingested) × 3.66 M nuclei × 2.84 M union peaks. 19 Layer B cell-type tabs — Excitatory, Inhibitory, Dopaminergic, Serotonergic, Noradrenergic, Cholinergic, Astrocyte, Oligodendrocyte, OPC, Microglia, Ependymal, Endothelial, Mural, B_cell, T_cell, Immune_other, Progenitor, Immature_neuron, Neuron_other. Hybrid union peak set (CATLAS v2 2024 adult cortex ∪ MACS3 per-cohort novel), width-fixed to a 500 bp reference; Design B width-normalized strength × log2FC-vs-primary ranking with universal 0.4 patient-detection gate and a compound-rule strength ceiling for diploid-biology sanity; direct UCSC Genome Browser deep links.</div>
       <div class="desc">Metadata: <a href="/normal-brain-atlas/cohorts">Cohorts, publications, and data sources</a> (<a href="/normal-brain-atlas/metadata.csv" download>metadata.csv</a>, <a href="/normal-brain-atlas/metadata-full.csv" download>all cols</a>)</div>
       <div class="desc">Zenodo. <span style="color: var(--muted);">DOI reserved; to be minted on upload (~1 week)</span></div>
       <div class="h5ad">
         <div class="h5ad-title">Full deposit — AWS Registry of Open Data</div>
-        <div class="h5ad-row"><strong>nb_atlas_v1.1_integrated.h5ad</strong> — 342 GB · raw integrated (per-cell × union peak matrix, 16 major_class labels, 23-cohort provenance in obs)</div>
+        <div class="h5ad-row"><strong>nb_integrated.2026-12-04.h5ad</strong> — 378 GB · raw integrated (3,658,123 nuclei × 2,843,875 peaks, sparse CSR, 20 Layer B labels [19 named + Unclassified], 23-cohort provenance in obs)</div>
         <div class="h5ad-row">S3 (no-sign-request, us-east-1): <code>s3://mcginnislab-normal-brain-atlas/</code> &nbsp;·&nbsp; HTTPS: mcginnislab-normal-brain-atlas.s3.amazonaws.com</div>
         <div class="h5ad-row">Registry landing page (live once <a href="https://github.com/awslabs/open-data-registry/pull/3433" target="_blank" rel="noopener noreferrer">PR #3433</a> is merged): registry.opendata.aws/normal-brain-chromatin-accessibility-atlas-mcginnis</div>
         <div class="pending">Direct download links pending AWS Open Data Sponsorship review (bucket to be provisioned, est. ~1 week). For early access, email mcginnislab.</div>

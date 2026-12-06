@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>NB Atlas Methods</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Scientific methods doc — matches data.mcginnislab.org system-sans stack */
+:root {
+  --bg: #fbfaf8;
+  --surface: #ffffff;
+  --fg: #1a1a1a;
+  --fg-dim: #555;
+  --fg-faint: #888;
+  --accent: #1e3a5f;
+  --accent-light: #e8eff7;
+  --rule: #e8e2d8;
+  --code-bg: #f4f1ec;
+  --warn: #8b5a2b;
+  --warn-bg: #faf4eb;
+  --font-text: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-head: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15161a;
+    --surface: #1d1f24;
+    --fg: #e8e6e1;
+    --fg-dim: #a8a6a1;
+    --fg-faint: #6e6c68;
+    --accent: #8cb4e0;
+    --accent-light: #253549;
+    --rule: #2a2d33;
+    --code-bg: #22252b;
+    --warn: #d4a373;
+    --warn-bg: #2a2219;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15161a;
+  --surface: #1d1f24;
+  --fg: #e8e6e1;
+  --fg-dim: #a8a6a1;
+  --fg-faint: #6e6c68;
+  --accent: #8cb4e0;
+  --accent-light: #253549;
+  --rule: #2a2d33;
+  --code-bg: #22252b;
+  --warn: #d4a373;
+  --warn-bg: #2a2219;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-text);
+  line-height: 1.6;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+  padding-block: 32px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+h1 { font-family: var(--font-head); font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 4px; text-wrap: balance; }
+h2 { font-family: var(--font-head); font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 12px; padding-top: 24px; border-top: 1px solid var(--rule); text-wrap: balance; }
+h3 { font-family: var(--font-head); font-size: 1.05rem; font-weight: 600; margin: 24px 0 8px; color: var(--accent); }
+p, li { font-size: 0.95rem; }
+.lede { color: var(--fg-dim); font-size: 1rem; margin-bottom: 24px; }
+.meta { display: flex; gap: 16px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.8rem; color: var(--fg-faint); margin-top: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 20px; margin-bottom: 24px; }
+.meta span strong { color: var(--fg-dim); font-weight: 500; }
+code, kbd { font-family: var(--font-mono); font-size: 0.85em; background: var(--code-bg); padding: 1px 5px; border-radius: 3px; }
+pre { background: var(--code-bg); padding: 12px 16px; border-radius: 4px; overflow-x: auto; font-size: 0.82rem; }
+pre code { background: none; padding: 0; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.88rem; }
+table th, table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--rule); min-width: 0; }
+table th { font-weight: 600; font-family: var(--font-head); color: var(--fg-dim); background: var(--accent-light); }
+table tbody tr:hover td { background: var(--accent-light); }
+table td:first-child { font-family: var(--font-mono); font-size: 0.82rem; }
+ul, ol { padding-left: 22px; }
+ul li, ol li { margin-bottom: 4px; }
+.table-wrap { overflow-x: auto; }
+.callout { background: var(--warn-bg); border-left: 3px solid var(--warn); padding: 10px 14px; margin: 16px 0; border-radius: 0 4px 4px 0; font-size: 0.9rem; }
+.callout strong { color: var(--warn); }
+.subtle { color: var(--fg-faint); font-size: 0.85rem; font-style: italic; }
+footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--rule); color: var(--fg-faint); font-size: 0.8rem; font-family: var(--font-mono); }
+@media print {
+  body { padding: 24px; max-width: none; }
+  h2 { page-break-before: auto; break-before: auto; }
+  .callout { background: none; border-left: 3px solid #666; }
+}
+</style>
+
+<h1>Normal Brain snATAC-seq Atlas — Methods</h1>
+<p class="lede">Harmonized atlas of all publicly available normal and near-normal snATAC-seq studies of the human brain (snATAC and 10× Multiome). Built end-to-end from raw fragments or cell × peak matrices onto a single hybrid union peak reference, annotated against CATLAS adult cortex (with Kamath 2022 midbrain supplement), and scored for cell-type-specific enhancer candidates suitable for AAV cargo design.</p>
+<div class="meta">
+  <span><strong>build</strong> 2026-12-04 (internal v2.3 width-fix)</span>
+  <span><strong>backbone</strong> CATLAS v2 2024 + MACS3 per-cohort novel</span>
+  <span><strong>peaks</strong> 2,843,875</span>
+  <span><strong>cohorts</strong> 23 main-track / 29 ingested</span>
+  <span><strong>nuclei</strong> 3.66 M post-filter</span>
+</div>
+
+<h2>Downloads</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>File</th><th>Size</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><a href="narrow_union_2026-12-04.bed.gz">narrow_union_2026-12-04.bed.gz</a></td><td>21 MB</td><td>Width-fixed hybrid union BED (gzipped). 3 columns: chrom, start, end. 2,843,875 peaks.</td></tr>
+<tr><td><a href="narrow_union_2026-12-04.bed.md5">narrow_union_2026-12-04.bed.md5</a></td><td>62 B</td><td>md5 checksum for the uncompressed BED.</td></tr>
+<tr><td><a href="MANIFEST.txt">MANIFEST.txt</a></td><td>900 B</td><td>Build metadata and S3 canonical location.</td></tr>
+</tbody>
+</table></div>
+<p class="subtle">Uncompressed BED (68 MB) also at <code>s3://jpm-atacseq-archive-2026/nb_v2.3_rebuild_2026-12-01/release/narrow_union_v2.3.width_fixed.2026-12-03.bed</code>. The ranked per-cell-type candidate table (<a href="/normal-brain-atlas/top-1000">top-1000 viewer</a>) is scored against this peak set.</p>
+
+<h2>1. Scope</h2>
+<p>This is a harmonized atlas of <strong>all publicly available normal and near-normal snATAC-seq studies of human brain</strong>. "Near-normal" captures controls from disease cohorts and donors with incidental age-related pathology that fall below the inclusion ceiling. The atlas is pseudobulk-first (donor × class × peak rollup is the primary table) and is designed to surface candidate cell-type-selective enhancer sequences, not to produce single-cell UMAPs of the cohort.</p>
+
+<h3>Inclusion</h3>
+<ul>
+  <li>Human (<em>Homo sapiens</em>), postmortem or surgical</li>
+  <li>snATAC-seq or 10x Multiome (snRNA + snATAC same-nucleus)</li>
+  <li>Public, redistributable deposit (no dbGaP / Synapse DUA data; HRA006553 Zhang 2026 was dropped because GSA-Human is DAC-only)</li>
+  <li>Any brain region (cortex, hippocampus, basal ganglia, brainstem, substantia nigra, cerebellum)</li>
+  <li>Fetal through aged donors (<code>control_fetal</code> preserved as a track-tag for fetal samples; adolescent surgical donors are classified as <code>control</code>)</li>
+  <li>Donors with <strong>incidental</strong> neuropathology at autopsy: PART, brainstem Lewy without clinical PD, low ADNC (CERAD ≤ sparse <em>and</em> Braak ≤ III)</li>
+  <li>Surgical epilepsy donors are ingested and held as a separate <strong>epilepsy sub-atlas</strong>, not merged into the main track</li>
+</ul>
+
+<h3>Exclusion</h3>
+<ul>
+  <li>Clinical Alzheimer's disease / ADRD donors; clinically demented (MMSE ≤ 24 or CDR ≥ 1)</li>
+  <li>Any donor with intermediate-or-high ADNC (A2–3, B2–3, C2–3, or CERAD moderate/frequent, or Braak ≥ IV)</li>
+  <li>Clinical Parkinson's disease donors (non-disease regions from PD cohorts, e.g. cortex from a PD study, are retained)</li>
+  <li>Diffuse Lewy body disease (DLBD), FTLD-Tau, PSP, corticobasal degeneration</li>
+  <li>Three pituitary cohorts (<code>track == "excluded_pituitary"</code>, including GSE325789)</li>
+  <li>Non-brain tissue (one lumbar spinal cord cohort, GSE300782, is retained but kept out of the main integration under <code>track == "spinal_cord_lumbar"</code>)</li>
+</ul>
+
+<p>Every donor carries explicit <code>track</code> and <code>pathology_class</code> annotation in the donor manifest (<code>donor_manifest_v2.2.tsv</code>, named for the v2.2 schema but with current values).</p>
+
+<h2>2. Cohorts</h2>
+<p>29 cohorts ingested; 23 in the main-integration track. Cell counts at ingest (pre-filter):</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Cohort slug</th><th>n_cells</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>zen-19-aerts-pd-cc</td><td>1,031,326</td><td>Aerts PD cortex</td></tr>
+<tr><td>zen-19-aerts-pd-sn</td><td>831,156</td><td>Aerts PD substantia nigra — midbrain Kamath reference</td></tr>
+<tr><td>geo-GSE336954</td><td>479,708</td><td>Largest single cohort</td></tr>
+<tr><td>hwang-girgenti-ptsd-zen15186498</td><td>409,295</td><td>PTSD cortex (controls only)</td></tr>
+<tr><td>4dn-hippocampus</td><td>325,934</td><td>4DN hippocampus</td></tr>
+<tr><td>geo-GSE214979</td><td>201,957</td><td>DLPFC</td></tr>
+<tr><td>geo-GSE256207</td><td>146,374</td><td></td></tr>
+<tr><td>geo-GSE331288</td><td>126,965</td><td></td></tr>
+<tr><td>geo-GSE277313</td><td>104,123</td><td></td></tr>
+<tr><td>geo-GSE246443</td><td>92,969</td><td></td></tr>
+<tr><td>geo-GSE305146</td><td>85,331</td><td>Fetal-era</td></tr>
+<tr><td>cxg-2-veiga-adolescent-atac</td><td>70,932</td><td>Adolescent surgical control</td></tr>
+<tr><td>geo-GSE147672</td><td>67,915</td><td></td></tr>
+<tr><td>geo-GSE259298</td><td>50,781</td><td></td></tr>
+<tr><td>geo-GSE193688</td><td>49,903</td><td>Midbrain Kamath reference</td></tr>
+<tr><td>sea-ad</td><td>47,259</td><td>SEA-AD, low-ADNC controls only</td></tr>
+<tr><td>geo-GSE288939</td><td>43,366</td><td></td></tr>
+<tr><td>geo-GSE266303</td><td>38,616</td><td>Baldassari/Liu FCD IIIa</td></tr>
+<tr><td>geo-GSE207334</td><td>35,947</td><td></td></tr>
+<tr><td>geo-GSE174367</td><td>32,689</td><td></td></tr>
+<tr><td>geo-GSE212630</td><td>31,694</td><td></td></tr>
+<tr><td>geo-GSE322785</td><td>24,787</td><td></td></tr>
+<tr><td>geo-GSE296943</td><td>8,483</td><td></td></tr>
+</tbody>
+</table></div>
+
+<p><strong>Pre-filter total:</strong> 4,337,510 cells across 23 main-track cohorts. <strong>After donor-level <code>included</code> filter at Phase F:</strong> 3,658,123 cells × 2,843,875 peaks (the integrated h5ad).</p>
+
+<p class="subtle">Six additional cohorts are ingested but held out of the main integration (pituitary or spinal cord): <code>geo-GSE178451</code>, <code>geo-GSE296139</code>, <code>geo-GSE296329</code>, <code>geo-GSE300782</code>, <code>geo-GSE325789</code>, <code>geo-GSE330130</code>. The surgical epilepsy sub-atlas is also held separately. See the <a href="/normal-brain-atlas/cohorts">cohorts table</a> for per-cohort publication and data-source links.</p>
+
+<h2>3. Modalities on deposit</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Modality</th><th>Cohorts</th><th>Data available</th></tr></thead>
+<tbody>
+<tr><td>Fragment-mode</td><td>&gt;60% of main-track</td><td>Raw per-cell <code>*.fragments.tsv.gz</code> allows de novo peak calling via MACS3 <code>--call-summits</code> and per-peak width-fix. Preferred where available (<a href="#fragment-bias">fragment-vs-h5ad reproducibility bias</a>).</td></tr>
+<tr><td>Matrix-mode</td><td>Remainder</td><td>Per-cell × per-peak counts only (<code>filtered_feature_bc_matrix.h5</code>, <code>.mtx</code> triplets, or <code>.h5ad</code>); quantification is bounded by the authors' peak axis for cells where fragments aren't deposited.</td></tr>
+</tbody>
+</table></div>
+<p>All raw data is archived at <code>s3://jpm-atacseq-archive-2026/raw_fragments/&lt;cohort_slug&gt;/</code> (file sizes ~300 MB to 145 GB per cohort).</p>
+
+<h2>4. Reference backbone</h2>
+<p><strong>CATLAS v2 2024</strong> (Li et al., <em>Science</em>) — 1,012,572 cCREs across 42 human brain regions from 2.3 M nuclei — is used as the backbone peak set and the label-transfer reference.</p>
+<ul>
+  <li>Cached at <code>s3://jpm-atacseq-archive-2026/catlas/catlas_full_annotated.h5ad</code>.</li>
+  <li>Standard chromosomes only (<code>chr1</code>–<code>chr22</code>, <code>chrX</code>, <code>chrY</code>, <code>chrM</code>). 12,880 non-standard contig rows and all duplicate intervals dropped, leaving <strong>544,131</strong> cCRE backbone peaks before per-cohort novel-peak extension.</li>
+  <li>Variable widths (median 598 bp; max 36 kb; min 1 bp).</li>
+  <li><strong>Midbrain supplement.</strong> CATLAS adult cortex is a weak reference for substantia nigra dopaminergic / serotonergic / noradrenergic neurons. Kamath et al. 2022 SN DA labels are mapped onto <code>zen-19-aerts-pd-sn</code> and <code>geo-GSE193688</code> after the primary label transfer.</li>
+</ul>
+
+<h2>5. Per-cohort peak extraction</h2>
+<p>Each cohort's author-called peak BED was recovered from its GEO / EBI / CxG / 4DN / Zenodo deposit via the appropriate parser:</p>
+<ul>
+  <li><strong>10x matrix format</strong> (<code>features.tsv.gz</code> with <code>Peaks</code> feature type): parsed and emitted as BED</li>
+  <li><strong>cellranger-arc .h5 output</strong>: peaks read from <code>/matrix/features</code></li>
+  <li><strong>Author-released <code>.peaks.bed</code></strong>: used directly</li>
+  <li><strong>ArchR / Signac / SnapATAC RDS</strong>: converted via <code>rds_to_mtx.R</code></li>
+  <li><strong>Fragment-mode cohorts</strong>: MACS3 <code>callpeak --call-summits --nomodel --shift -75 --extsize 150 -g hs -q 0.01</code> on the merged fragments TSV, emitting narrowPeak summits.</li>
+</ul>
+<p>Per-cohort peaks are filtered to intervals with <code>end &gt; start</code> on standard chromosomes before any union operation.</p>
+
+<h2>6. Hybrid union construction (v2.3)</h2>
+<p>The backbone-only (CATLAS 544 K) axis misses regional and developmental biology: substantia nigra dopaminergic peaks, adolescent surgical cortex, fetal cortex, midbrain Lewy regions, and cell-type-specific signal that only shows up in cohorts dense enough to call peaks de novo. The v2.3 union is a <strong>hybrid: CATLAS 544 K backbone ∪ MACS3 per-cohort novel peaks</strong>, scoped to one peak per genomic region.</p>
+
+<h3>Algorithm</h3>
+<ol>
+  <li>For each cohort, start from its peak BED (author peaks for matrix-mode cohorts; MACS3-called summits for fragment-mode cohorts).</li>
+  <li>Filter to standard chromosomes and valid intervals; sort by (chrom, start).</li>
+  <li><strong>Retain only peaks that do not overlap the backbone by ≥50% reciprocal fraction</strong> (<code>bedtools intersect -v -f 0.5 -r</code>) — the cohort's "novel" contribution. The remainder is discarded; the cohort's backbone-overlapping signal is captured by quantifying against the backbone peak directly.</li>
+  <li>Combine backbone + novel peaks across all cohorts → sort → final union. <strong>No cross-cohort merge</strong>, to avoid density-driven chain-merging of nearby summits into mega-peaks.</li>
+</ol>
+
+<p>The <strong>≥1-study</strong> replicability threshold (loose) is used for novel-peak admission. The alternative ≥2-study filter would drop single-cohort biology that is the point of the atlas (fetal cortex, SN midbrain, adolescent cortex). Downstream specificity scoring filters noise; the union is intentionally inclusive.</p>
+
+<h3 id="width-fix">6a. Width-fix (2026-12-03)</h3>
+<p>The initial 2026-12-02 build inherited single-base and few-base peaks from some cohorts' narrowPeak summit-only outputs: <strong>79,395 peaks</strong> under 500 bp, of which <strong>43,849 were exactly 1 bp</strong>. These were nominal summit points, not usable regions for per-peak fragment counts — and because Design B uses a width-normalized strength metric (see §8), a 1 bp peak with any nonzero signal appeared as if it were 500× stronger per bp than its neighbors, inflating score distributions and tanking cell-type specificity at every narrow peak.</p>
+<p><strong>Fix</strong>: each affected peak was re-centered on its MACS3 summit coordinate and extended symmetrically to 500 bp (<code>summit ± 250 bp</code>), clipped to chromosome bounds. Peaks already ≥500 bp were left unchanged. The result is <code>narrow_union_v2.3.width_fixed.2026-12-03.bed</code>, md5 <code>5f6e12f0e1b1569ffb258e1eb854ff68</code>, which is the canonical v2.3 union used for all downstream quantification and the file downloadable above.</p>
+
+<h3>v2.3 union statistics</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Metric</th><th>Pre width-fix (2026-12-02)</th><th>Width-fixed (2026-12-03, current)</th></tr></thead>
+<tbody>
+<tr><td>Total peaks</td><td>2,843,875</td><td><strong>2,843,875</strong></td></tr>
+<tr><td>Peaks exactly 1 bp</td><td>43,849</td><td>0</td></tr>
+<tr><td>Peaks &lt; 500 bp</td><td>79,395</td><td>0</td></tr>
+<tr><td>Median width</td><td>~500 bp</td><td>~500 bp</td></tr>
+</tbody>
+</table></div>
+
+<h2>7. Cell-type taxonomy — Layer B (19 classes)</h2>
+<p>Labels are transferred from CATLAS adult cortex (plus the Kamath 2022 midbrain supplement) using a reciprocal nearest-neighbors harmonization in integrated latent space, then collapsed to <strong>19 Layer B classes</strong> for scoring. Neuromodulatory neuron subtypes are kept split — not collapsed to a generic "Neuron" class — because their enhancer biology differs and this atlas is scored for AAV cargo selection.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Group</th><th>Classes</th></tr></thead>
+<tbody>
+<tr><td>Neuronal (6)</td><td>Excitatory, Inhibitory, Dopaminergic, Serotonergic, Noradrenergic, Cholinergic</td></tr>
+<tr><td>Glial (5)</td><td>Astrocyte, Oligodendrocyte, OPC, Microglia, Ependymal</td></tr>
+<tr><td>Vascular / immune (5)</td><td>Endothelial, Mural, B_cell, T_cell, Immune_other</td></tr>
+<tr><td>Developmental (2)</td><td>Progenitor, Immature_neuron</td></tr>
+<tr><td>Catch-all (1)</td><td>Neuron_other</td></tr>
+</tbody>
+</table></div>
+<p>The scored parquet additionally carries an <code>Unclassified</code> column (cells where label-transfer confidence fell below the retention threshold); it is <strong>dropped from the public viewer tabs</strong> but retained in the full scored parquet for QC.</p>
+
+<h2>8. Scoring — Design B</h2>
+<p>Each (peak, class) is summarized by two per-cell metrics rolled up per donor and then to the atlas:</p>
+<ul>
+  <li><strong>strength</strong>: width-normalized fragments per cell. <code>strength_wn = (frag_sum / n_cells_in_class) × (500 / peak_width)</code>. Normalizing to a 500 bp reference width makes strengths comparable across narrow and broad peaks and is what the width-fix (§6a) protects.</li>
+  <li><strong>specificity</strong>: <code>log2FC_vs_primary = log2(strength_in_class / strength_in_top_competing_class)</code> — the atlas is scored against the next-most-open class, not the class mean, so a peak open in two classes doesn't masquerade as specific just because the mean is low.</li>
+</ul>
+<p>Donor is the replication unit. Per-cohort contrasts are computed; signal is never pooled across cohorts at the cell level.</p>
+
+<h3>Universal detection gate: 0.4</h3>
+<p>A peak must be detected (any nonzero per-cell count) in <strong>≥ 40% of the donors contributing cells to that class</strong>. The threshold is calibrated against housekeeping-gene promoter recovery, not candidate counts: at 0.4, abundant classes recover 96–99% of a 125-gene housekeeping promoter set (Vandesompele + Eisenberg + ribosomal + translation genes); Endothelial recovers 94%, which is where HK recovery saturates. We use one threshold for every class (no per-class carve-outs) so that cross-class comparisons share one biological reference. This is the same methodology used in the companion GBM atlas, re-calibrated for the normal-brain depth distribution.</p>
+
+<h3>Compound-rule strength ceiling</h3>
+<p>Width-normalized strength has an upper tail that extends to ~1,700 fragments/cell. A diploid cell contributes at most two alleles per locus, so any per-cell count above ~2 requires explanation beyond chromatin accessibility — usually PCR-duplicate residue, multi-mapping at narrow MACS3 summits, or single-donor pile-up. 635,565 (peak, class) rows in the scored parquet exceed <code>strength_wn = 2.0</code>; 99.5% of them have <code>patient_detection_rate &lt; 0.3</code> and/or <code>mean_frac / median_frac &gt; 2</code> — signatures of technical artifacts. The remaining 0.5% (~3,172 peaks) show broad cross-donor detection and tight mean-vs-median agreement, clustering at genuinely hyperaccessible loci (MALAT1, RBFOX1, NRXN3, EMB) where multi-nucleosome-free-region windows legitimately accumulate reads.</p>
+<p><strong>Compound rule applied at Phase H:</strong></p>
+<pre><code>strength_wn ≤ 2.0   OR   patient_detection_rate ≥ 0.60</code></pre>
+<p>The rescue threshold (0.60) is set above the baseline detection gate (0.40) to require strong cross-donor reproducibility for any peak exceeding the diploid-biology ceiling. This removes ~615 k technical outliers and preserves ~20 k biologically-plausible hyperaccessible peaks.</p>
+<p><strong>Viewer encoding.</strong> The <a href="/normal-brain-atlas/top-1000">top-1000 viewer</a>'s strength bar caps at 2.0; values above clip at full bar and are rendered bold with an asterisk on the numeric to flag reproducibility-rescued hyperaccessible candidates.</p>
+
+<h3>Primary ranking</h3>
+<p>Peaks are ranked within class by the harmonic mean of <code>sigmoid(log2FC_vs_primary)</code> and <code>strength_wn</code> (same F1-primary formulation as the GBM atlas v3). This penalizes peaks that are strong but unspecific and peaks that are specific but weak, in one score.</p>
+
+<h2>9. Infrastructure</h2>
+<ul>
+  <li><strong>Compute</strong>: AWS EC2 r5n.8xlarge and r5.16xlarge spot-persistent (us-east-1), with per-cohort fan-out and a barrier before each pipeline phase. The width-fix rebuild (Phases C–H) ran on r5n.8xlarge; integration (Phase F) ran on r5.16xlarge to fit the 3.66 M × 2.84 M sparse matrix in RAM.</li>
+  <li><strong>Storage</strong>: S3 Standard for peak BEDs, pseudobulk parquets, and the integrated h5ad; S3 Deep Archive for raw per-cohort fragments.</li>
+  <li><strong>Spot resilience</strong>: per-cohort checkpointing, cron <code>@reboot</code> resume scripts, <code>spot_watcher</code> polling the instance metadata endpoint, and per-cell h5ads promoted to S3 Standard as soon as a cohort completes.</li>
+</ul>
+
+<h2>10. Known limitations</h2>
+<ol>
+  <li><strong>Endothelial specificity is compressed.</strong> The top-per-class ranking has only 3 Endothelial candidates passing the universal gate (vs the 1,000-cap for every other class). Brain parenchymal endothelial is dilute (~0.5% of nuclei) and co-accessible with astrocytic / microglial loci at the peak scale, so the log2FC-vs-primary denominator is tight. A planned v2.4 vascular-enrichment cohort (CD31+ FACS endothelial snATAC from fresh human surgical resections) is designed to fix this with higher endothelial depth.</li>
+  <li><strong>CATLAS reference collapses brain-capillary endothelial.</strong> The CATLAS endothelial class was trained on mixed-tissue endothelial (arterial + venous + capillary across organs). Brain parenchymal endothelial is almost entirely continuous-BBB capillary, which does not match cleanly; some cells land in Endothelial with perivascular macrophage contamination.</li>
+  <li><strong>PFC Unclassified spike.</strong> Five cohorts show elevated Unclassified fractions (&gt; 37%) specifically at PFC region. Under active QC audit.</li>
+  <li><strong>Matrix-mode cohorts</strong> cannot recover accessibility in regions the authors didn't call peaks in; their quantification is bounded by their deposited peak axis.</li>
+  <li id="fragment-bias"><strong>Fragment-vs-h5ad reproducibility bias.</strong> For cohorts with both deposited, fragment-level ingestion is preferred. Peaks called from author h5ad inputs have slightly different summit precision and are flagged in per-peak provenance.</li>
+  <li><strong>Mixed-provenance peaks.</strong> The CATLAS backbone and the Aerts cohort both derive partly from shared upstream processing. Novel-peak admission uses a 50%-reciprocal rule to prevent double-counting, but the two are not fully independent evidence.</li>
+</ol>
+
+<h2>11. Versioning</h2>
+<p>The current build is labeled publicly by date (<strong>2026-12-04</strong>) and internally by version (<strong>v2.3 width-fix</strong>). The previous v2.2 union (2,716,413 peaks, LOCKED 2026-11-22) was superseded before public release and has been deleted from S3; its archive EBS snapshots expire 2027-02-25. No v2 ↔ v3 comparisons are maintained; v2.3 is the baseline going forward.</p>
+<p>New cohorts added forward are quantified against the current union BED; their novel peaks (vs this union, 50% reciprocal) are staged into an extension layer and only roll into a numbered successor build.</p>
+
+<footer>
+Last updated 2026-12-04 · Build label 2026-12-04 · Internal version v2.3 width-fix · Union md5 5f6e12f0e1b1569ffb258e1eb854ff68
+</footer>

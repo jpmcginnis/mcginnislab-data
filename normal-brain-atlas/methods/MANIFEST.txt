@@ -1,0 +1,10 @@
+NB_atlas_union_2026-12-04 (internal: v2.3 width-fix)
+BUILT 2026-12-03T12:40Z   PUBLISHED 2026-12-04
+peaks          2843875
+md5            5f6e12f0e1b1569ffb258e1eb854ff68   (uncompressed BED)
+bytes          68000093 (uncompressed) / 21541404 (gzipped)
+columns        chrom\tstart\tend
+construction   hybrid union = CATLAS v2 2024 adult cortex cCREs (544,131 after chrom filter) + MACS3 per-cohort novel peaks (50% reciprocal-overlap rule vs backbone); width-fix 2026-12-03 extended 79,395 peaks (of which 43,849 were exactly 1 bp) to 500 bp centered on MACS3 summit
+canonical S3   s3://jpm-atacseq-archive-2026/nb_v2.3_rebuild_2026-12-01/release/narrow_union_v2.3.width_fixed.2026-12-03.bed
+peak_id        row index into sorted BED (stable within this build)
+status         current — supersedes v2.2 (deleted); see methods/ page for full provenance
