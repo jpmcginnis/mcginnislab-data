@@ -6,18 +6,17 @@ Keep every meaningful UI change logged here so a future rebuild knows what to pr
 
 ---
 
-## Pending — 2026-12-06 — merge v2026-12-06 data + AMP flag into hand-tuned UI
+## 2026-12-06 — Merged v2026-12-06 scored data + ⚠ AMP badge into hand-tuned UI
 
-The atlas-tree build (`gbm-atlas-analysis-v5-2`) produced v2026-12-06 scored data (new `v4_master_scores.parquet` md5 `e3f5c2fdc87f21d5821f25bb22cad6a7`; AT9 excluded inline; pooled `malignant` dropped from Neftel subtype comparator; top-1000 filter alignment) plus a ⚠ AMP badge in its `build_atlas_v4_html.py` output. A naive push of that output (commit `8e2c7dd`) overwrote the hand-tuned UI layered onto `top-1000.html` since Nov 24 — collapsible big scatter, scatter-explorer promotion, caveat pruning, per-row scatter, several layout tunes. Reverted to pre-regression state in commit `4cb25f8`.
+Swapped the v2026-12-06 scored-data payload (`TAB_DATA`, `EXPANSION`, `DISPLAY_LABEL`, `CT_LIST`, `ATLAS_FPC_SCALE`, `ATLAS_CPM_SCALE`) from the atlas-tree build output into the hand-tuned `top-1000.html`. All Nov-24-onward UI tunes preserved — collapsible big scatter closed by default, scatter-explorer promoted, pared caveats, per-row scatter, layout tunes from 09b6303 / 69700f8 / 53b34c5 / a3ae7b4 / 013a2ac / 26c7eb5 / b2db34c / 68b916e / 688b0e8.
 
-**Still needs to happen:**
+New data: master parquet md5 `e3f5c2fdc87f21d5821f25bb22cad6a7`, AT9 excluded inline at matrix-column parse (`n_eval_neuron = 44`, was 45), pooled `malignant` dropped from Neftel-subtype specificity denominator, top-1000 per-tab filter requires both `is_distal` AND `top_celltype_primary == tab` (except myeloid + 4 subtypes).
 
-1. Take the current `top-1000.html` (= commit 688b0e8 state, with all the UI work intact).
-2. Swap in the v2026-12-06 scored-data payload: new `EXPANSION` const (from the v2026-12-06 build at `~/Desktop/GBM WT enhancer atlas/GBM WT snATACseq atlas/reports/atlas_v4/top-1000.2026-12-06.html`), updated per-CT row sets from the 15 new TSVs, updated expansion-panel tooltip text ("≥ 1 Tn5 fragment" — already matches the atlas-tree build).
-3. Add the ⚠ AMP badge UI: tag peaks within ±1 Mb of EGFR (chr7:54.5-56 Mb), MDM2 (chr12:68-70 Mb), MYC (chr8:127-129 Mb), CDKN2A (chr9:21-22.5 Mb). Locus-specific tooltip: "Within ±1 Mb of the <locus> amplicon. Informational only — row stays in rankings."
-4. Keep the Nov-24 hand-tuned UI as-is: collapsible big scatter (closed by default per 688b0e8), scatter explorer promoted to main, per-row scatter, pared-down caveat block, layout tunes from 09b6303 / 69700f8 / 53b34c5 / a3ae7b4 / 013a2ac / 26c7eb5 / b2db34c / 68b916e.
+Tooltip change: expansion-panel per-cohort detection header now reads "any patient in cohort with ≥1 Tn5 fragment at this peak" (was "≥ 0.5 CPM"), matching the v2026-12-06 build.
 
-**Owner:** site-side session (Preprint numbers GBM, ref `a4d149`, `local_0fc33717-76bf-471d-8683-d73db9d36811`) — it maintains the UI layer; the atlas-tree build is not the source of truth for the published HTML.
+⚠ AMP badge: `ampAdjacent()` replaced by `ampLocus()` which returns the specific amplicon label (`EGFR amp` / `MDM2 amp` / `MYC amp` / `CDKN2A del`) for peaks within ±1 Mb; badge now shows `⚠ AMP` with the locus-specific tooltip "Within ±1 Mb of the &lt;locus&gt;. Informational only — row stays in rankings." Rankings unchanged — the badge is informational only.
+
+Header + release strings bumped from v2026-11-10 to v2026-12-06. Dated snapshot written to `top-1000.2026-12-06.html`; `top-1000.html` points at the same content.
 
 ---
 
