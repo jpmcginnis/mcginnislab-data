@@ -6,7 +6,7 @@ Keep every meaningful UI change logged here so a future rebuild knows what to pr
 
 ---
 
-## 2026-12-06 — Merged v2026-12-06 scored data + ⚠ AMP badge into hand-tuned UI
+## 2026-12-06 — Merged v2026-12-06 scored data + ⚠ AMP badge into hand-tuned UI (commit `d6a7762`)
 
 Swapped the v2026-12-06 scored-data payload (`TAB_DATA`, `EXPANSION`, `DISPLAY_LABEL`, `CT_LIST`, `ATLAS_FPC_SCALE`, `ATLAS_CPM_SCALE`) from the atlas-tree build output into the hand-tuned `top-1000.html`. All Nov-24-onward UI tunes preserved — collapsible big scatter closed by default, scatter-explorer promoted, pared caveats, per-row scatter, layout tunes from 09b6303 / 69700f8 / 53b34c5 / a3ae7b4 / 013a2ac / 26c7eb5 / b2db34c / 68b916e / 688b0e8.
 
