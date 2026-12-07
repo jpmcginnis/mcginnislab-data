@@ -281,14 +281,12 @@ function fmtBand(d) {
   return '2-10kb';
 }
 function renderStrengthCell(r) {
-  // Linear bar 0 to 2.0 biological ceiling, clipped
+  // Numeric only — strength as fragments/cell, width-normalized. Above-ceiling peaks bolded with asterisk.
   const v = r.strength_wn;
-  const pct = Math.min(100, (100 * v / 2.0)).toFixed(1);
-  const barClass = r.above_ceiling ? 'str-bar-clipped' : 'str-bar';
   const numStr = r.above_ceiling
       ? `<strong>${v.toFixed(4)}*</strong>`
       : v.toFixed(4);
-  return `<div class="str-cell"><div class="bar-cont"><div class="bar-fill ${barClass}" style="width:${pct}%"></div></div><div class="num str-num">${numStr}</div></div>`;
+  return `<span class="num">${numStr}</span>`;
 }
 function matchesFilters(r) {
   const absd = Math.abs(r.dist_to_tss_signed || 0);
