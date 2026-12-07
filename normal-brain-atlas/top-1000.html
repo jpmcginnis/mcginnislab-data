@@ -98,7 +98,7 @@
   <h1>Normal Brain snATAC Atlas <span class="version-badge">v2.3 width-fixed · 2026-12-04</span> — Enhancer Candidates from The Human Neurodelivery Project</h1>
   <div class="sub">
     447 donors × 23 cohorts × 3.64M cells × 2,602,650 peaks &nbsp;·&nbsp; Release v2.3.
-    Top-1000 distal peaks (|dist to TSS| ≥ 2 kb, ≥ 60% patient detection) per cell type.
+    Top-1000 distal peaks (|dist to TSS| ≥ 2 kb, ≥ 40% patient detection, universal housekeeping-calibrated gate) per cell type.
     <br>Scoring (rescored 2026-12-06 — matches GBM atlas symmetric scorer): <code>primary_score = ( percentile_rank(log2FC_vs_primary) + percentile_rank(strength_wn) ) / 2</code>, within each major class.
   </div>
 </header>
@@ -114,7 +114,7 @@
   </select>
   <span class="group-label" style="margin-left:16px;">Patient detection:</span>
   <select id="det-filter">
-    <option value="0">no filter</option>
+    <option value="0" selected>no filter</option>
     <option value="0.3">≥ 30%</option>
     <option value="0.5">≥ 50%</option>
     <option value="0.6">≥ 60%</option>
@@ -208,7 +208,7 @@ const EXPANSION = {"Astrocyte":{"chr5:128216823-128217026":{"ct":[0.455462,NaN,N
 const EXP_CT_LIST = ["Astrocyte", "B_cell", "Cholinergic", "Dopaminergic", "Endothelial", "Ependymal", "Excitatory", "Immature_neuron", "Immune_other", "Inhibitory", "Microglia", "Mural", "Neuron_other", "Noradrenergic", "OPC", "Oligodendrocyte", "Progenitor", "Serotonergic", "T_cell", "Unclassified"];
 const ATLAS_FPC_SCALE = 2.0;
 
-let dt, currentCT = null, currentDistFilter = 'all', currentDetFilter = 0.6, currentStrengthFilter = 0;
+let dt, currentCT = null, currentDistFilter = 'all', currentDetFilter = 0, currentStrengthFilter = 0;
 
 function renderExpansion(peak_id, tab_ct) {
   const data = EXPANSION[tab_ct] && EXPANSION[tab_ct][peak_id];
