@@ -97,9 +97,8 @@
 <header>
   <h1>Normal Brain snATAC Atlas <span class="version-badge">v2.3 width-fixed · 2026-12-04</span> — Enhancer Candidates from The Human Neurodelivery Project</h1>
   <div class="sub">
-    447 donors × 23 cohorts × 3.64M cells × 2,602,650 peaks &nbsp;·&nbsp; Release v2.3.
-    Top-1000 distal peaks (|dist to TSS| ≥ 2 kb, ≥ 40% patient detection, universal housekeeping-calibrated gate) per cell type.
-    <br>Scoring (rescored 2026-12-06 — matches GBM atlas symmetric scorer; annotation-corrected 2026-12-09 — strand-aware TSS replaces gene-body BED, exposing ~1.47 M previously-hidden intragenic-distal candidates): <code>primary_score = ( percentile_rank(log2FC_vs_primary) + percentile_rank(strength_wn) ) / 2</code>, within each major class.
+    465 donors × 23 cohorts × 3.66M cells × 2.8M peaks &nbsp;·&nbsp; Top-1000 distal peaks (|dist to TSS| ≥ 2 kb, ≥ 40% patient detection) per cell type.
+    <br>Primary score = <code>( percentile_rank(log2FC_vs_primary) + percentile_rank(strength_wn) ) / 2</code>, within each major class.
   </div>
 </header>
 
