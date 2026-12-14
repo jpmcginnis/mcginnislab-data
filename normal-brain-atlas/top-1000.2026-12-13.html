@@ -9,7 +9,7 @@
 <style>
   *,*::before,*::after { box-sizing: border-box; }
   :root {
-    --sticky-head-top: 116px;  /* header (~72) + tabs (~44); filter bars scroll with content */
+    --sticky-head-top: 72px;  /* column headers dock directly to bottom of header; set dynamically on load */
     --sans: 'Red Hat Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
     --accent: #1f3a5f;
     --accent-light: #79a6d2;
@@ -28,7 +28,7 @@
     font-size:10px; padding:2px 8px; border-radius:4px; margin-left:6px; vertical-align:middle;
     letter-spacing:0.04em; }
   .tabs { background:white; padding:10px 24px; border-bottom:1px solid #dee2e6;
-    display:flex; flex-wrap:wrap; gap:6px; position:sticky; top:72px; z-index:40; }
+    display:flex; flex-wrap:wrap; gap:6px; }
   .tab-btn { padding:6px 12px; font-size:12px; border:1px solid #ced4da; border-radius:4px;
     background:white; cursor:pointer; color:#495057; font-family:inherit; }
   .tab-btn:hover { background:#f1f3f5; }
@@ -93,9 +93,22 @@
   .no-expand { padding:12px 16px; color:#999; font-size:11px; background:#f8f9fa; }
   .footer { font-size:10px; color:#666; padding:20px 24px; text-align:center; }
 </style>
+<script>
+  // Measure the sticky header's real height and set --sticky-head-top so the
+  // column header docks right against its bottom edge after the tabs scroll away.
+  function updateStickyHeadTop() {
+    var h = document.querySelector('header');
+    if (!h) return;
+    var px = Math.round(h.getBoundingClientRect().height);
+    document.documentElement.style.setProperty('--sticky-head-top', px + 'px');
+  }
+  document.addEventListener('DOMContentLoaded', updateStickyHeadTop);
+  window.addEventListener('load', updateStickyHeadTop);
+  window.addEventListener('resize', updateStickyHeadTop);
+</script>
 </head><body>
 <header>
-  <h1>Normal Brain snATAC Atlas <span class="version-badge">v2.3 width-fixed · 2026-12-04</span> — Enhancer Candidates from The Human Neurodelivery Project</h1>
+  <h1>Normal Brain snATAC Atlas — Enhancer Candidates from The Human Neurodelivery Project</h1>
   <div class="sub">
     465 donors × 23 cohorts × 3.66M cells × 2.8M peaks &nbsp;·&nbsp; Top-1000 distal peaks (|dist to TSS| ≥ 2 kb, ≥ 40% patient detection) per cell type.
     <br>Primary score = <code>( percentile_rank(log2FC_vs_primary) + percentile_rank(strength_wn) ) / 2</code>, within each major class.
@@ -247,7 +260,7 @@ function renderExpansion(peak_id, tab_ct) {
   }
   const barPair = `<div class="ct-bar-pair">
     <div><h4>Specificity — scaled to this peak's max (cell-type selectivity)</h4><div class="ct-bars">${left}</div></div>
-    <div><h4>Absolute strength (frag/cell, wn) — scaled to 2.0 biological ceiling</h4><div class="ct-bars">${right}</div></div>
+    <div><h4>Absolute strength (frag/cell, wn) — scaled to 2.0</h4><div class="ct-bars">${right}</div></div>
   </div>`;
   // Per-cohort grid
   const coh = data.coh || {};
