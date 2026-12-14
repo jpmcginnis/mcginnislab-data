@@ -9,7 +9,8 @@
 <style>
   *,*::before,*::after { box-sizing: border-box; }
   :root {
-    --sticky-head-top: 72px;  /* column headers dock directly to bottom of header; set dynamically on load */
+    --sticky-tabs-top: 72px;  /* tabs dock to bottom of header; set dynamically on load */
+    --sticky-head-top: 116px; /* column headers dock below tabs; set dynamically on load */
     --sans: 'Red Hat Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
     --accent: #1f3a5f;
     --accent-light: #79a6d2;
@@ -28,7 +29,9 @@
     font-size:10px; padding:2px 8px; border-radius:4px; margin-left:6px; vertical-align:middle;
     letter-spacing:0.04em; }
   .tabs { background:white; padding:10px 24px; border-bottom:1px solid #dee2e6;
-    display:flex; flex-wrap:wrap; gap:6px; }
+    display:flex; flex-wrap:wrap; gap:6px;
+    position:sticky; top:var(--sticky-tabs-top); z-index:40;
+    box-shadow:0 2px 4px rgba(0,0,0,0.08); }
   .tab-btn { padding:6px 12px; font-size:12px; border:1px solid #ced4da; border-radius:4px;
     background:white; cursor:pointer; color:#495057; font-family:inherit; }
   .tab-btn:hover { background:#f1f3f5; }
@@ -94,17 +97,24 @@
   .footer { font-size:10px; color:#666; padding:20px 24px; text-align:center; }
 </style>
 <script>
-  // Measure the sticky header's real height and set --sticky-head-top so the
-  // column header docks right against its bottom edge after the tabs scroll away.
-  function updateStickyHeadTop() {
+  // Measure the sticky header + tabs heights and set the CSS vars so the tabs
+  // dock under the header and the column headers dock under the tabs — no gaps.
+  function updateStickyOffsets() {
     var h = document.querySelector('header');
+    var t = document.querySelector('.tabs');
     if (!h) return;
-    var px = Math.round(h.getBoundingClientRect().height);
-    document.documentElement.style.setProperty('--sticky-head-top', px + 'px');
+    var hh = Math.round(h.getBoundingClientRect().height);
+    document.documentElement.style.setProperty('--sticky-tabs-top', hh + 'px');
+    if (t) {
+      var th = Math.round(t.getBoundingClientRect().height);
+      document.documentElement.style.setProperty('--sticky-head-top', (hh + th) + 'px');
+    } else {
+      document.documentElement.style.setProperty('--sticky-head-top', hh + 'px');
+    }
   }
-  document.addEventListener('DOMContentLoaded', updateStickyHeadTop);
-  window.addEventListener('load', updateStickyHeadTop);
-  window.addEventListener('resize', updateStickyHeadTop);
+  document.addEventListener('DOMContentLoaded', updateStickyOffsets);
+  window.addEventListener('load', updateStickyOffsets);
+  window.addEventListener('resize', updateStickyOffsets);
 </script>
 </head><body>
 <header>
