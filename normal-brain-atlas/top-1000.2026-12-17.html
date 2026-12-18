@@ -346,7 +346,7 @@ function render() {
       $(this).removeClass('shown');
     } else {
       const peak_id_raw = row.data()[0];
-      const peak_id = peak_id_raw.replace(/^[▶▼]\s*/, '');
+      const _m = peak_id_raw.match(/chr[^:]+:\d+-\d+/); const peak_id = _m ? _m[0] : peak_id_raw.replace(/^[▶▼]\s*/, '');
       row.child(renderExpansion(peak_id, currentCT)).show();
       $(this).addClass('shown');
     }
