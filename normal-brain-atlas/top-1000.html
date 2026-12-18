@@ -166,7 +166,7 @@
   <div class="caveats">
     <strong>Hover over any column header for its definition. Click a row to expand per-cell-type bars and per-cohort breakdown. Nearest-gene is informational only.</strong>
     <br>Filter chain: patient_detection_rate ≥ 0.40 (universal, housekeeping-calibrated) · log2FC_vs_primary &gt; 0 · passed_distal (|dist to TSS| ≥ 2 kb) · compound rule: strength_wn ≤ 2.0 OR patient_detection_rate ≥ 0.60 · top-1000 per class by primary_score.
-    <br>Strength bar scaled 0–2.0 fragments/cell (biological ceiling, width-normalized). Values above 2.0 carry <strong>bold + asterisk</strong> next to the numeric value (reproducible hyperaccessible biology, det ≥ 0.6 rescue).
+    <br>Strength bar scaled 0–2.0 fragments/cell (biological ceiling, width-normalized). Values above 2.0 carry an asterisk next to the numeric value (reproducible hyperaccessible biology, det ≥ 0.6 rescue).
     <br>Scoring_config: <code>v2026-12-16-stage-split-3way</code> · Adult atlas: 433 donors × 21 cohorts (18 classes, incl. specialty neuronal types from Aerts PD-SN and other adult cohorts). Adolescent atlas: 12 donors × 5 cohorts (7 classes; Mural dropped for n=1 donor). Fetal atlas: 20 donors × 1 cohort (GSE305146, PCW10–20 cortex, 7 classes). Each stage scored independently with the same gate.
     <br><strong>PM</strong> next to peak_id = postmortem-bias flag from a preliminary cross-lab surgical-vs-postmortem diagnostic (n=1-5 surgical donors; hover for details).
   </div>
@@ -286,7 +286,7 @@ function renderStrengthCell(r) {
   // Numeric only — strength as fragments/cell, width-normalized. Above-ceiling peaks bolded with asterisk.
   const v = r.strength_wn;
   const numStr = r.above_ceiling
-      ? `<strong>${v.toFixed(4)}*</strong>`
+      ? `${v.toFixed(4)}*`
       : v.toFixed(4);
   return `<span class="num">${numStr}</span>`;
 }
@@ -326,13 +326,8 @@ function render() {
       { targets: 7, className: 'num', type: 'num', render: function(data, type) {
           if (type === 'sort' || type === 'type') {
             // Extract the strength number out of the cell HTML for numeric sorting
-            var m = data.match(/>([\d.]+)\*?</g);
-            if (m && m.length) {
-              // The last span-wrapped number is the strength value
-              var last = m[m.length-1].match(/([\d.]+)/);
-              return last ? parseFloat(last[1]) : 0;
-            }
-            return 0;
+            var m = data.match(/>([\d.]+)\*?/);
+            return m ? parseFloat(m[1]) : 0;
           }
           return data;
       } },
