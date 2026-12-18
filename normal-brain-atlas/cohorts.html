@@ -52,6 +52,9 @@
   td.note { color:var(--grey-700); font-size:11.5px; max-width:300px; }
   tr.held td { background:#fdf8f0; }
   tr.held td.cohort { color:var(--warn); }
+  tr.reference td { background:#f2f6fb; }
+  tr.reference td.cohort { color:var(--navy); font-weight:600; }
+  .ref { font-size:11px; color:var(--navy); font-weight:600; letter-spacing:0.3px; text-transform:uppercase; }
   footer { margin-top:32px; padding-top:12px; border-top:1px solid var(--grey-200);
     color:var(--grey-700); font-size:11.5px; }
   footer code { background:var(--grey-100); padding:1px 4px; border-radius:2px; }
@@ -68,6 +71,39 @@
   <b>Atlas donor rows:</b> <b>600 YES</b> · 558 NO · 0 PENDING · total 1158<br>
   <b>By track:</b> main <b>550</b>/1080 · spinal_cord_lumbar <b>29</b>/40 · excluded_pituitary <b>21</b>/25 · organoid_crispri <b>0</b>/12 · excluded_cohort <b>0</b>/1
 </div>
+
+<h2>Reference / peak-set foundation (1)</h2>
+<p class="subtitle" style="margin:-4px 0 10px;">These sources are the structural scaffolding of the atlas — the union peak coordinate system and the cell-type taxonomy against which every cohort below is annotated. They are not ingested as donor cohorts to avoid reference-circularity, but their nuclei and cCREs underpin every downstream analysis.</p>
+<table>
+<thead>
+<tr>
+  <th>Cohort</th>
+  <th>Data accession</th>
+  <th>Journal · PMID</th>
+  <th>Author · year</th>
+  <th>Tissue</th>
+  <th>Modality</th>
+  <th>Disease context</th>
+  <th>Age</th>
+  <th>YES / total</th>
+  <th>Track</th>
+</tr>
+</thead>
+<tbody>
+<tr class="reference">
+  <td class="cohort">catlas-li-ren-2023</td>
+  <td class="access"><a href="http://catlas.org/humanbrain/" target="_blank">CATLAS · catlas.org</a></td>
+  <td class="journal">Science 382(6667):eadf7044<br><span class="pmid">PMID <a href="https://pubmed.ncbi.nlm.nih.gov/37824643/" target="_blank">37824643</a></span></td>
+  <td>Li 2023</td>
+  <td>42 brain regions (whole brain; n=3 adults)</td>
+  <td>snATAC</td>
+  <td>Reference — normal / healthy adult brain</td>
+  <td class="age-cell"><span class="ref">—</span></td>
+  <td class="n"><span class="ref">reference</span></td>
+  <td class="track">reference_peak_set</td>
+</tr>
+</tbody>
+</table>
 
 <h2>Included cohorts (25)</h2>
 <table>
