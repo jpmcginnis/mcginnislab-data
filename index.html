@@ -226,11 +226,9 @@
       <div class="desc">Metadata: <a href="/gbm-atlas/cohorts">Cohorts, publications, and data sources</a> (<a href="/gbm-atlas/metadata.csv" download>metadata.csv</a>, <a href="/gbm-atlas/metadata-full.csv" download>all cols</a>)</div>
       <div class="desc">Zenodo. <a href="https://doi.org/10.5281/zenodo.23252323" style="word-break: break-all;">https://doi.org/10.5281/zenodo.23252323</a></div>
       <div class="h5ad">
-        <div class="h5ad-title">Full v1.2 deposit — AWS Registry of Open Data</div>
-        <div class="h5ad-row"><strong>gbm_atlas_v1.2_integrated.h5ad</strong> — 34.8 GB · per-cell integrated atlas (1,585,983 nuclei × 1,958,753 peaks, sparse CSR, obs/var/uns stamped with atlas provenance)</div>
-        <div class="h5ad-row"><strong>per_cohort/&lt;slug&gt;/&lt;slug&gt;_at_v5.h5ad</strong> × 10 — 94.5 GB total · per-cohort per-cell h5ads (Pai + Terekhanova on 2.09M-peak axis; eight v1.1 cohorts on 1.96M-peak v1.1 axis)</div>
-        <div class="h5ad-row">Plus pseudobulk matrix, peak reference, per-cell-type top-1000 tables, scoring scripts, METHODS/SCHEMA/CHANGELOG. 131 GB total, 101 objects.</div>
-        <div class="h5ad-row">S3 (no-sign-request, us-east-1): <code>s3://mcginnislab-gbm-atlas/</code> &nbsp;·&nbsp; HTTPS: <a href="https://mcginnislab-gbm-atlas.s3.amazonaws.com/" style="word-break: break-all;">mcginnislab-gbm-atlas.s3.amazonaws.com</a></div>
+        <div class="h5ad-title">Full deposit — AWS Registry of Open Data</div>
+        <div class="h5ad-row"><strong><a href="https://mcginnislab-gbm-atlas.s3.amazonaws.com/" style="word-break: break-all;">mcginnislab-gbm-atlas.s3.amazonaws.com</a></strong> — browse the full release, click to download any file. Includes the integrated h5ad (112 GB), per-cohort labeled h5ads for all 10 cohorts, the enhancer candidate matrix, peak reference, per-cell-type top-1,000 tables, scoring scripts, and METHODS/SCHEMA/CITATION. 106 objects, ~195 GB total.</div>
+        <div class="h5ad-row" style="font-size: 12px; color: var(--muted);">Command line: <code>aws s3 ls s3://mcginnislab-gbm-atlas/ --recursive --no-sign-request</code></div>
         <div class="h5ad-row">Registry landing page (live once <a href="https://github.com/awslabs/open-data-registry/pull/3433" target="_blank" rel="noopener noreferrer">PR #3433</a> is merged): <a href="https://registry.opendata.aws/gbm-chromatin-accessibility-atlas-mcginnis/" style="word-break: break-all;">registry.opendata.aws/gbm-chromatin-accessibility-atlas-mcginnis</a></div>
       </div>
     </li>
@@ -239,13 +237,12 @@
       <div class="lay">We combined all publicly available data on the locations of the DNA switches that are active in each cell type inside the normal human brain. This identifies sequences that may be helpful in selectively targeting certain cells for various kinds of brain problems. <a href="/normal-brain-atlas/methods/">Methods &amp; peak set →</a></div>
       <div class="desc">23 main-track cohorts (29 ingested) × 3.66 M nuclei × 2.84 M union peaks. 19 Layer B cell-type tabs — Excitatory, Inhibitory, Dopaminergic, Serotonergic, Noradrenergic, Cholinergic, Astrocyte, Oligodendrocyte, OPC, Microglia, Ependymal, Endothelial, Mural, B_cell, T_cell, Immune_other, Progenitor, Immature_neuron, Neuron_other. Hybrid union peak set (CATLAS v2 2024 adult cortex ∪ MACS3 per-cohort novel), width-fixed to a 500 bp reference; Design B width-normalized strength × log2FC-vs-primary ranking with universal 0.4 patient-detection gate and a compound-rule strength ceiling for diploid-biology sanity; direct UCSC Genome Browser deep links.</div>
       <div class="desc">Metadata: <a href="/normal-brain-atlas/cohorts">Cohorts, publications, and data sources</a> (<a href="/normal-brain-atlas/metadata.csv" download>metadata.csv</a>, <a href="/normal-brain-atlas/metadata-full.csv" download>all cols</a>)</div>
-      <div class="desc">Zenodo. <span style="color: var(--muted);">DOI reserved; to be minted on upload (~1 week)</span></div>
+      <div class="desc">Zenodo. <a href="https://doi.org/10.5281/zenodo.25029608" style="word-break: break-all;">https://doi.org/10.5281/zenodo.25029608</a></div>
       <div class="h5ad">
         <div class="h5ad-title">Full deposit — AWS Registry of Open Data</div>
-        <div class="h5ad-row"><strong>nb_integrated.2026-12-04.h5ad</strong> — 378 GB · raw integrated (3,658,123 nuclei × 2,843,875 peaks, sparse CSR, 20 Layer B labels [19 named + Unclassified], 23-cohort provenance in obs)</div>
-        <div class="h5ad-row">S3 (no-sign-request, us-east-1): <code>s3://mcginnislab-normal-brain-atlas/</code> &nbsp;·&nbsp; HTTPS: mcginnislab-normal-brain-atlas.s3.amazonaws.com</div>
-        <div class="h5ad-row">Registry landing page (live once <a href="https://github.com/awslabs/open-data-registry/pull/3433" target="_blank" rel="noopener noreferrer">PR #3433</a> is merged): registry.opendata.aws/normal-brain-chromatin-accessibility-atlas-mcginnis</div>
-        <div class="pending">Direct download links pending AWS Open Data Sponsorship review (bucket to be provisioned, est. ~1 week). For early access, email mcginnislab.</div>
+        <div class="h5ad-row"><strong><a href="https://mcginnislab-nb-atlas.s3.amazonaws.com/" style="word-break: break-all;">mcginnislab-nb-atlas.s3.amazonaws.com</a></strong> — browse the full release, click to download any file. Includes the integrated h5ad (378 GB · 3,658,123 nuclei × 2,843,875 peaks · 20 Layer B labels), per-cohort pre-annotated and post-union h5ads for all 23 cohorts, the donor pseudobulk matrix (12.6 GB), per-stage scored parquets, top-1,000 candidate shortlists, and METHODS. 157 objects, 2.4 TB total.</div>
+        <div class="h5ad-row" style="font-size: 12px; color: var(--muted);">Command line: <code>aws s3 ls s3://mcginnislab-nb-atlas/ --recursive --no-sign-request</code></div>
+        <div class="h5ad-row">Registry landing page (live once <a href="https://github.com/awslabs/open-data-registry/pull/3433" target="_blank" rel="noopener noreferrer">PR #3433</a> is merged): <a href="https://registry.opendata.aws/normal-brain-chromatin-accessibility-atlas-mcginnis/" style="word-break: break-all;">registry.opendata.aws/normal-brain-chromatin-accessibility-atlas-mcginnis</a></div>
       </div>
     </li>
   </ul>
