@@ -120,7 +120,7 @@
 <header>
   <h1>Normal Brain snATAC Atlas <span class="version-badge">v1.1</span> — Enhancer Candidates from The Human Neurodelivery Project</h1>
   <div class="sub">
-    <span id="stage-hdr">Adult: 433 donors × 21 cohorts × 3.61M nuclei</span> &nbsp;·&nbsp; Top-1000 distal peaks (|dist to TSS| ≥ 2 kb, ≥ 40% patient detection) per cell type.
+    <span id="stage-hdr">Adult: 433 donors × 21 cohorts × 3.61M nuclei</span> &nbsp;·&nbsp; Top-1000 distal peaks (|dist to TSS| ≥ 2 kb, ≥ 60% patient detection) per cell type.
     <br>Primary score = <code>( percentile_rank(log2FC_vs_primary) + percentile_rank(strength_wn) ) / 2</code>, within each major class. Adult, adolescent, and fetal atlases are scored independently; switch the Developmental stage dropdown below to see each catalog.
   <br><strong>Filter changes 2026-12-24:</strong> strength_wn cap of 2.0 dropped (strong peaks like NRXN3 / RBFOX1 / KCNIP4 in Inhibitory, CTNNA3 in adolescent Oligodendrocyte were being censored by a stage-sensitive cap). ENCODE hg38 blacklist (ENCFF356LFX) + MALAT1/NEAT1 regions excluded before ranking. Nearest-gene dedup set to ≤ 10 peaks per gene per class.
   </div>
@@ -166,7 +166,7 @@
 <div class="main">
   <div class="caveats">
     <strong>Hover over any column header for its definition. Click a row to expand per-cell-type bars and per-cohort breakdown. Nearest-gene is informational only.</strong>
-    <br>Filter chain: patient_detection_rate ≥ 0.40 (universal, housekeeping-calibrated) · log2FC_vs_primary &gt; 0 · passed_distal (|dist to TSS| ≥ 2 kb) · compound rule: strength_wn ≤ 2.0 OR patient_detection_rate ≥ 0.60 · top-1000 per class by primary_score.
+    <br>Filter chain: patient_detection_rate ≥ 0.60 (universal) · log2FC_vs_primary &gt; 0 · passed_distal (|dist to TSS| ≥ 2 kb) · ENCODE hg38 blacklist + MALAT1/NEAT1 excluded · ≤ 10 peaks per nearest-gene per class · top-1000 per class by primary_score.
     <br>Strength bar scaled 0–2.0 fragments/cell (biological ceiling, width-normalized via <code>strength_wn_v2 = mean_fragments_per_cell × min(1, 500 / peak_width)</code>). Values above 2.0 carry an asterisk next to the numeric value.
     <br>Scoring_config: <code>v2026-12-24-strength-wn-v2-nocap-blacklist</code> · Adult atlas: 433 donors × 21 cohorts (18 classes). Adolescent atlas: 12 donors × 5 cohorts (7 classes; Mural dropped for n=1 donor). Fetal atlas: 20 donors × 1 cohort (GSE305146, PCW10–20 cortex, 7 classes). Each stage scored independently with the same gate.
     <br><strong>PM</strong> next to peak_id = postmortem-bias flag from a preliminary cross-lab surgical-vs-postmortem diagnostic (n=1-5 surgical donors; hover for details).
@@ -329,6 +329,13 @@ function render() {
             // Extract the strength number out of the cell HTML for numeric sorting
             var m = data.match(/>([\d.]+)\*?/);
             return m ? parseFloat(m[1]) : 0;
+          }
+          return data;
+      } },
+      { targets: 10, type: 'num', render: function(data, type) {
+          if (type === 'sort' || type === 'type') {
+            var m = data.match(/^(\d+)%/);
+            return m ? parseInt(m[1], 10) : 0;
           }
           return data;
       } },
