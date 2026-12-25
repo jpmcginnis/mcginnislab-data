@@ -305,11 +305,22 @@ function matchesFilters(r) {
   if (currentGroupFilter === 'best' && r.tile_n > 1 && !r.is_best) return false;
   return true;
 }
+function tileBadge(r) {
+  if (!r.tile_n || r.tile_n <= 1) return '';
+  const star = r.is_best ? ' ★' : '';
+  const tipBest = r.is_best ? ' (this one).' : ' is marked with a star.';
+  const tip = 'Locus-tile: peak ' + r.tile_i + ' of ' + r.tile_n +
+              ' contiguous peaks within 500 bp on the same chromosome within this class. Best tile' + tipBest;
+  const style = 'color:#2a5a9a;background:#e8f0fb;font-weight:500;font-size:10px;' +
+                'padding:1px 6px;border-radius:3px;margin-left:6px;';
+  return ' <span style="' + style + '" title="' + tip + '">tile ' +
+         r.tile_i + '/' + r.tile_n + star + '</span>';
+}
 function render() {
   if (!currentCT) return;
   const rows = TAB_DATA[currentCT].filter(matchesFilters);
   const data = rows.map(r => [
-    '▶ ' + r.peak_id + (r.tile_n > 1 ? ' <span style="color:#2a5a9a;background:#e8f0fb;font-weight:500;font-size:10px;padding:1px 6px;border-radius:3px;margin-left:6px;" title="Locus-tile: peak " + r.tile_i + " of " + r.tile_n + " contiguous peaks within 500 bp on the same chrom within this class. Best tile" + (r.is_best ? " (this one)." : " is marked with a star.")>tile " + r.tile_i + "/" + r.tile_n + (r.is_best ? " ★" : "") + "</span>" : '') + (r.pm_flag ? ' <span style="color:#b03a2e;font-weight:600;font-size:10px;margin-left:6px;" title="Postmortem-bias flag (' + (r.pm_flag === "shared" ? "pan-class postmortem-UP signature" : r.pm_flag === "class" ? "this cell type\\'s cross-lab postmortem-UP set" : "near a postmortem-artifact gene") + ')">PM</span>' : ''),                                                  // 0  peak_id w/ expander + PM flag
+    '▶ ' + r.peak_id + tileBadge(r) + (r.pm_flag ? ' <span style="color:#b03a2e;font-weight:600;font-size:10px;margin-left:6px;" title="Postmortem-bias flag (' + (r.pm_flag === "shared" ? "pan-class postmortem-UP signature" : r.pm_flag === "class" ? "this cell type\\'s cross-lab postmortem-UP set" : "near a postmortem-artifact gene") + ')">PM</span>' : ''),                                                  // 0  peak_id w/ expander + PM flag
     r.width !== null ? r.width : '—',                                       // 1  width
     r.nearest_gene || '—',                                                  // 2  nearest gene
     fmtDist(r.dist_to_tss_signed),                                          // 3  dist to TSS
