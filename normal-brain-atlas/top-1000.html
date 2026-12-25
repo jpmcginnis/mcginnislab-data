@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Normal Brain snATAC Atlas v1.1 — Enhancer Candidates (adult + adolescent + fetal)</title>
+<title>Normal Brain snATAC Atlas — Enhancer Candidates (adult + adolescent + fetal)</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -118,7 +118,7 @@
 </script>
 </head><body>
 <header>
-  <h1>Normal Brain snATAC Atlas <span class="version-badge">v1.1</span> — Enhancer Candidates from The Human Neurodelivery Project</h1>
+  <h1>Normal Brain snATAC Atlas — Enhancer Candidates from The Human Neurodelivery Project</h1>
   <div class="sub">
     <span id="stage-hdr">Adult: 433 donors × 21 cohorts × 3.61M nuclei</span> &nbsp;·&nbsp; Top-1000 distal peaks (|dist to TSS| ≥ 2 kb, ≥ 40% patient detection) per cell type.
     <br>Primary score = <code>( percentile_rank(log2FC_vs_primary) + percentile_rank(strength_wn) ) / 2</code>, within each major class. Adult, adolescent, and fetal atlases are scored independently; switch the Developmental stage dropdown below to see each catalog.
@@ -181,18 +181,18 @@
     <table id="atlas-table" class="display compact" style="width:100%">
       <thead>
         <tr>
-          <th title="GRCh38 peak coordinates (chr:start-end).">peak_id</th>
-          <th title="Peak width in bp (end − start).">width (bp)</th>
-          <th title="HGNC symbol of nearest annotated TSS. CONTEXT ONLY — does NOT identify the regulatory target.">nearest gene</th>
-          <th title="Signed distance from peak midpoint to the nearest TSS. Negative = upstream on the gene's sense strand.">dist to TSS</th>
-          <th title="Distance band: '2-10kb' or '>10kb'. Use the Distance band dropdown to filter.">band</th>
-          <th title="Specificity: log2 fold-change of mean per-cell strength (frags-per-cell, width-normalized) between the top cell type and its next-strongest competitor at this peak.">log2FC top vs next</th>
-          <th title="sigmoid(log2FC_vs_primary), mapped to 0-1. Used as the specificity component of primary_score.">spec pct</th>
-          <th title="Mean per-cell strength over evaluable donors, width-normalized to 500 bp. Bar scaled 0–2.0; values above 2.0 clip at full bar and are marked bold+asterisk (hyperaccessible, reproducibility-rescued via det ≥ 0.6).">strength (frags/cell, wn)</th>
-          <th title="Rank-normalized strength_frags_per_cell_wn within the atlas distal pool. 0-1, higher = stronger relative to other distal peaks.">strength pct</th>
-          <th title="DEFAULT RANKING. primary_score = (spec_pct + strength_pct) / 2. Equal-weighted sum of the specificity and strength percentile components. 0-1, higher is better.">primary score</th>
-          <th title="Patient detection: fraction of evaluable donors (≥50 cells of target CT) where this peak was detected (loose: any fragment). Format: 66% (38/58).">patient detection</th>
-          <th title="Count of cohorts (of 29) that contributed at least one evaluable donor×class row to this peak.">n cohorts</th>
+          <th title="GRCh38 peak coordinates (chr:start-end).">Peak ID</th>
+          <th title="Peak width in bp (end − start).">Width (bp)</th>
+          <th title="HGNC symbol of nearest annotated TSS. CONTEXT ONLY — does NOT identify the regulatory target.">Nearest Gene</th>
+          <th title="Signed distance from peak midpoint to the nearest TSS. Negative = upstream on the gene's sense strand.">Distance to TSS</th>
+          <th title="Distance band: '2-10kb' or '>10kb'. Use the Distance band dropdown to filter.">Band</th>
+          <th title="Specificity: log2 fold-change of mean per-cell strength (frags-per-cell, width-normalized) between the top cell type and its next-strongest competitor at this peak.">log2FC Top vs Next</th>
+          <th title="sigmoid(log2FC_vs_primary), mapped to 0-1. Used as the specificity component of primary_score.">Specificity (%)</th>
+          <th title="Mean per-cell strength over evaluable donors, width-normalized to 500 bp. Bar scaled 0–2.0; values above 2.0 clip at full bar and are marked bold+asterisk (hyperaccessible, reproducibility-rescued via det ≥ 0.6).">Strength (frags/cell, width-normalized)</th>
+          <th title="Rank-normalized strength_frags_per_cell_wn within the atlas distal pool. 0-1, higher = stronger relative to other distal peaks.">Strength (%)</th>
+          <th title="DEFAULT RANKING. primary_score = (spec_pct + strength_pct) / 2. Equal-weighted sum of the specificity and strength percentile components. 0-1, higher is better.">Primary Score</th>
+          <th title="Patient detection: fraction of evaluable donors (≥50 cells of target CT) where this peak was detected (loose: any fragment). Format: 66% (38/58).">Patient Detection</th>
+          <th title="Count of cohorts (of 29) that contributed at least one evaluable donor×class row to this peak.">N Cohorts</th>
         </tr>
       </thead>
       <tbody></tbody>
