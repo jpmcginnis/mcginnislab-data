@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Normal Brain snATAC Atlas v1.2 — Enhancer Candidates (adult + adolescent + fetal)</title>
+<title>Normal Brain snATAC Atlas — Enhancer Candidates (adult + adolescent + fetal)</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -118,7 +118,7 @@
 </script>
 </head><body>
 <header>
-  <h1>Normal Brain snATAC Atlas <span class="version-badge">v1.2</span> — Enhancer Candidates from The Human Neurodelivery Project</h1>
+  <h1>Normal Brain snATAC Atlas — Enhancer Candidates from The Human Neurodelivery Project</h1>
   <div class="sub">
     <span id="stage-hdr">Adult: 433 donors × 21 cohorts × 3.61M nuclei</span> &nbsp;·&nbsp; Top-1000 distal peaks (|dist to TSS| ≥ 2 kb, ≥ 40% patient detection) per cell type.
     <br>Primary score = <code>( percentile_rank(log2FC_vs_primary) + percentile_rank(strength_wn) ) / 2</code>, within each major class. Adult, adolescent, and fetal atlases are scored independently; switch the Developmental stage dropdown below to see each catalog.
@@ -249,28 +249,28 @@ function renderExpansion(peak_id, tab_ct) {
     const n = nEval[ct] || 0;
     (n >= POWERED_FLOOR ? powered : prelim).push({ct, v: fpcs[i], n});
   }
-  // Scale left (specificity) bar to the powered-max; clamp prelim overflow at 100%
   const poweredMax = Math.max(...powered.map(x => x.v), 1e-6);
   function rowBars(x) {
     const isPrelim = x.n < POWERED_FLOOR;
     const w1 = Math.min(100, 100 * x.v / poweredMax).toFixed(1);
     const w2 = Math.min(100, 100 * x.v / ATLAS_FPC_SCALE).toFixed(1);
     const hl = (x.ct === tab_ct) ? 'highlighted' : '';
-    const clsLabel = (DISPLAY_LABEL[x.ct] || x.ct) + ` <span class="n-eval">(n=${x.n})</span>`;
-    const barStyle = isPrelim ? 'background:repeating-linear-gradient(45deg,#999,#999 3px,#bbb 3px,#bbb 6px);opacity:0.65' : '';
+    const clsLabel = (DISPLAY_LABEL[x.ct] || x.ct) + ` <span class="n-eval" style="color:#888;font-size:10px">(n=${x.n})</span>`;
+    const barStyle = isPrelim ? 'background:repeating-linear-gradient(45deg,#aaa,#aaa 3px,#ccc 3px,#ccc 6px);opacity:0.65' : '';
     const vStr = x.v.toFixed(4);
     const leftHtml = `<div class="ct-name ${hl}">${clsLabel}</div><div class="bar-cont"><div class="bar-fill" style="width:${w1}%;${barStyle}"></div></div><div class="num">${vStr}</div>`;
     const rightHtml = `<div class="ct-name ${hl}">${clsLabel}</div><div class="bar-cont"><div class="bar-fill abs-scale" style="width:${w2}%;${barStyle}"></div></div><div class="num">${vStr}</div>`;
     return {leftHtml, rightHtml};
   }
-  let left = '', right = '';
-  for (const x of powered) { const b = rowBars(x); left += b.leftHtml; right += b.rightHtml; }
-  const divider = prelim.length ? `<div style="border-top:1px solid #888;margin:4px 0;padding-top:3px;font-size:10px;color:#888;font-style:italic">Preliminary (n &lt; ${POWERED_FLOOR} donors) — excluded from log2FC denominator</div>` : '';
-  for (const x of prelim) { const b = rowBars(x); left += divider; right += divider; left += b.leftHtml; right += b.rightHtml; divider; break; }
-  for (let i = 1; i < prelim.length; i++) { const b = rowBars(prelim[i]); left += b.leftHtml; right += b.rightHtml; }
+  let leftPow = '', rightPow = '', leftPre = '', rightPre = '';
+  for (const x of powered) { const b = rowBars(x); leftPow += b.leftHtml; rightPow += b.rightHtml; }
+  for (const x of prelim)  { const b = rowBars(x); leftPre += b.leftHtml; rightPre += b.rightHtml; }
+  const prelimHdr = prelim.length ? `<div style="margin:6px 0 3px 0;padding-top:4px;border-top:1px dashed #999;font-size:10.5px;color:#888;font-style:italic">Preliminary (n &lt; ${POWERED_FLOOR} donors) — excluded from log2FC denominator</div>` : '';
+  const prelimLeftBlock  = prelim.length ? `${prelimHdr}<div class="ct-bars">${leftPre}</div>` : '';
+  const prelimRightBlock = prelim.length ? `${prelimHdr}<div class="ct-bars">${rightPre}</div>` : '';
   const barPair = `<div class="ct-bar-pair">
-    <div><h4>Specificity — scaled to powered-class max (n &ge; ${POWERED_FLOOR})</h4><div class="ct-bars">${left}</div></div>
-    <div><h4>Absolute strength (frag/cell, wn) — scaled to 2.0</h4><div class="ct-bars">${right}</div></div>
+    <div><h4>Specificity — scaled to powered-class max (n &ge; ${POWERED_FLOOR})</h4><div class="ct-bars">${leftPow}</div>${prelimLeftBlock}</div>
+    <div><h4>Absolute strength (frag/cell, wn) — scaled to 2.0</h4><div class="ct-bars">${rightPow}</div>${prelimRightBlock}</div>
   </div>`;
   // Per-cohort grid
   const coh = data.coh || {};
