@@ -246,6 +246,8 @@ function renderExpansion(peak_id, tab_ct) {
   const powered = [], prelim = [];
   for (let i = 0; i < EXP_CT_LIST.length; i++) {
     const ct = EXP_CT_LIST[i];
+    // Developmental cell types that have no biological meaning in adult tissue
+    if (currentStage === 'adult' && ct === 'Progenitor') continue;
     const n = nEval[ct] || 0;
     (n >= POWERED_FLOOR ? powered : prelim).push({ct, v: fpcs[i], n});
   }
