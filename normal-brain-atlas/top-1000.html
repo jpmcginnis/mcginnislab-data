@@ -220,7 +220,7 @@ let CT_LIST = STAGE_DATA[currentStage].ct_list;
 let EXPANSION = STAGE_DATA[currentStage].expansion;
 let EXP_CT_LIST = STAGE_DATA[currentStage].exp_ct_list;
 let DISPLAY_LABEL = STAGE_DATA[currentStage].display_label;
-const ATLAS_FPC_SCALE = 2.0;
+const ATLAS_FPC_SCALE = 1.0;
 
 let dt, currentCT = null, currentDistFilter = 'all', currentDetFilter = 0, currentStrengthFilter = 0, currentGroupFilter = 'all';
 
@@ -279,7 +279,7 @@ function renderExpansion(peak_id, tab_ct) {
   const prelimRightBlock = prelim.length ? `${prelimHdr}<div class="ct-bars">${rightPre}</div>` : '';
   const barPair = `<div class="ct-bar-pair">
     <div><h4>Specificity — scaled to powered-class max (n &ge; ${POWERED_FLOOR})</h4><div class="ct-bars">${leftPow}</div>${prelimLeftBlock}</div>
-    <div><h4>Absolute strength (frag/cell, wn) — scaled to 2.0</h4><div class="ct-bars">${rightPow}</div>${prelimRightBlock}</div>
+    <div><h4>Absolute strength (frag/cell, wn) — scaled to 1.0</h4><div class="ct-bars">${rightPow}</div>${prelimRightBlock}</div>
   </div>`;
   // Per-cohort grid
   const coh = data.coh || {};
