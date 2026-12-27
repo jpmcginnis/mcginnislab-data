@@ -245,40 +245,43 @@ function renderExpansion(peak_id, tab_ct) {
       : `<span class="aav-note">✓ Peak is ${w} bp — fits a standard ~500 bp AAV enhancer insert directly.</span>`;
     ucsc = `<div class="ucsc-link">🧬 <a href="${url}" target="_blank">View in UCSC Genome Browser</a> — opens ${pos} (peak + ±500 bp flanks). Atlas peak overlaid; H3K27ac / phastCons / JASPAR / RepeatMasker pre-enabled.<br>${aav}</div>`;
   }
-  // Per-CT bars (powered n>=10 on top, preliminary n<10 below divider)
+  // Per-CT bars: canonical 8 above divider, non-canonical + rare below
   const fpcs = data.ct || [];
+  const pcts = data.ct_pct || [];
   const nEval = STAGE_DATA[currentStage].n_eval_by_class || {};
-  const POWERED_FLOOR = (currentStage === 'adult') ? 10 : 5;
+  const CANON_SET = new Set(["Astrocyte","Dopaminergic","Endothelial","Excitatory","Inhibitory","Microglia","OPC","Oligodendrocyte"]);
   const powered = [], prelim = [];
   for (let i = 0; i < EXP_CT_LIST.length; i++) {
     const ct = EXP_CT_LIST[i];
-    // Hidden from user-facing viewer: Progenitor (no biological meaning in adult)
-    // and Neuron_other (residual catch-all bucket from a single cohort).
     if (currentStage === 'adult' && (ct === 'Progenitor' || ct === 'Neuron_other')) continue;
     const n = nEval[ct] || 0;
-    (n >= POWERED_FLOOR ? powered : prelim).push({ct, v: fpcs[i], n});
+    (CANON_SET.has(ct) ? powered : prelim).push({ct, v: fpcs[i], pct: pcts[i] || 0, n});
   }
-  const poweredMax = Math.max(...powered.map(x => x.v), 1e-6);
   function rowBars(x) {
-    const isPrelim = x.n < POWERED_FLOOR;
-    const w1 = Math.min(100, 100 * x.v / poweredMax).toFixed(1);
+    const isNonCanon = !CANON_SET.has(x.ct);
+    const w1 = Math.min(100, x.pct).toFixed(1);
     const w2 = Math.min(100, 100 * x.v / ATLAS_FPC_SCALE).toFixed(1);
     const hl = (x.ct === tab_ct) ? 'highlighted' : '';
     const clsLabel = (DISPLAY_LABEL[x.ct] || x.ct) + ` <span class="n-eval" style="color:#888;font-size:10px">(n=${x.n})</span>`;
-    const barStyle = isPrelim ? 'background:repeating-linear-gradient(45deg,#aaa,#aaa 3px,#ccc 3px,#ccc 6px);opacity:0.65' : '';
+    const barStyle = isNonCanon ? 'background:repeating-linear-gradient(45deg,#aaa,#aaa 3px,#ccc 3px,#ccc 6px);opacity:0.65' : '';
     const vStr = x.v.toFixed(4);
-    const leftHtml = `<div class="ct-name ${hl}">${clsLabel}</div><div class="bar-cont"><div class="bar-fill" style="width:${w1}%;${barStyle}"></div></div><div class="num">${vStr}</div>`;
-    const rightHtml = `<div class="ct-name ${hl}">${clsLabel}</div><div class="bar-cont"><div class="bar-fill abs-scale" style="width:${w2}%;${barStyle}"></div></div><div class="num">${vStr}</div>`;
+    const pctStr = x.pct.toFixed(0) + '%';
+    const pctOverLeft = x.pct > 100 ? '<span class="overflow" title="exceeds 100% of dominant canonical">+</span>' : '';
+    const leftHtml = `<div class="ct-name ${hl}">${clsLabel}</div><div class="bar-cont"><div class="bar-fill" style="width:${w1}%;${barStyle}"></div></div><div class="num">${pctStr}${pctOverLeft}</div>`;
+    const isOver = x.v > ATLAS_FPC_SCALE;
+    const overflowMark = isOver ? '<span class="overflow" title="exceeds axis scale of 1.0">+</span>' : '';
+    const rightHtml = `<div class="ct-name ${hl}">${clsLabel}</div><div class="bar-cont"><div class="bar-fill abs-scale" style="width:${w2}%;${barStyle}"></div></div><div class="num">${vStr}${overflowMark}</div>`;
     return {leftHtml, rightHtml};
   }
   let leftPow = '', rightPow = '', leftPre = '', rightPre = '';
   for (const x of powered) { const b = rowBars(x); leftPow += b.leftHtml; rightPow += b.rightHtml; }
   for (const x of prelim)  { const b = rowBars(x); leftPre += b.leftHtml; rightPre += b.rightHtml; }
-  const prelimHdr = prelim.length ? `<div style="margin:6px 0 3px 0;padding-top:4px;border-top:1px dashed #999;font-size:10.5px;color:#888;font-style:italic">Preliminary (n &lt; ${POWERED_FLOOR} donors) — excluded from log2FC denominator</div>` : '';
+  const prelimHdr = prelim.length ? `<div style="margin:6px 0 3px 0;padding-top:4px;border-top:1px dashed #999;font-size:10.5px;color:#888;font-style:italic">Excluded from 8-class log2FC denominator (non-canonical / n &lt; 25)</div>` : '';
   const prelimLeftBlock  = prelim.length ? `${prelimHdr}<div class="ct-bars">${leftPre}</div>` : '';
   const prelimRightBlock = prelim.length ? `${prelimHdr}<div class="ct-bars">${rightPre}</div>` : '';
-  const barPair = `<div class="ct-bar-pair">
-    <div><h4>Specificity — scaled to powered-class max (n &ge; ${POWERED_FLOOR})</h4><div class="ct-bars">${leftPow}</div>${prelimLeftBlock}</div>
+  const panelNote = `<div class="panel-note" style="font-size:11px;color:#777;font-style:italic;margin:4px 0 6px 0">Left panel shows depth-normalized <b>% of dominant canonical class</b> (matching the <code>log2FC</code> ranking); right panel shows raw width-normalized <code>frag/cell</code> (0&ndash;1.0) as a physical openness check.</div>`;
+  const barPair = `${panelNote}<div class="ct-bar-pair">
+    <div><h4>Specificity — % of dominant class (depth-normalized CPM)</h4><div class="ct-bars">${leftPow}</div>${prelimLeftBlock}</div>
     <div><h4>Absolute strength (frag/cell, wn) — scaled to 2.0</h4><div class="ct-bars">${rightPow}</div>${prelimRightBlock}</div>
   </div>`;
   // Per-cohort grid
